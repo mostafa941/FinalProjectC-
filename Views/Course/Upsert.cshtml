@@ -1,0 +1,68 @@
+@model Course
+@{
+    var isEdit = Model.Id != 0;
+    ViewData["Title"] = isEdit ? "Edit Course" : "Add Course";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="page-header">
+            <h1><i class="fas fa-@(isEdit ? "edit" : "plus-circle") me-2"></i>@ViewData["Title"]</h1>
+            <p class="subtitle mb-0">@(isEdit ? "Update course information" : "Fill in the details to add a new course")</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Upsert" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter course name" />
+                        <span asp-validation-for="Name" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Degree" class="form-label"></label>
+                            <input asp-for="Degree" class="form-control" type="number" placeholder="Full degree" />
+                            <span asp-validation-for="Degree" class="field-validation-error"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="MinDegree" class="form-label"></label>
+                            <input asp-for="MinDegree" class="form-control" type="number" placeholder="Min degree" />
+                            <span asp-validation-for="MinDegree" class="field-validation-error"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Hrs" class="form-label"></label>
+                            <input asp-for="Hrs" class="form-control" type="number" placeholder="Hours" />
+                            <span asp-validation-for="Hrs" class="field-validation-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Dept_Id" class="form-label"></label>
+                        <select asp-for="Dept_Id" asp-items="@ViewBag.Departments" class="form-select">
+                            <option value="">-- Select Department --</option>
+                        </select>
+                        <span asp-validation-for="Dept_Id" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg flex-grow-1">
+                            <i class="fas fa-save me-1"></i> @(isEdit ? "Update" : "Create")
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-times me-1"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

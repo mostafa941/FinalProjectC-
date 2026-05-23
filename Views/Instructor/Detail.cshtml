@@ -1,0 +1,49 @@
+@model Instructor
+@{
+    ViewData["Title"] = $"Instructor - {Model.Name}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="detail-card">
+            <div class="detail-header text-center pb-4 pt-4 border-bottom">
+                <h3 class="mb-1">@Model.Name</h3>
+                <span class="badge badge-dept">@(Model.Department?.Name ?? "No Department")</span>
+            </div>
+            <div class="detail-body p-4">
+                <div class="row mb-3 pb-3 border-bottom">
+                    <div class="col-4 text-muted fw-bold text-uppercase">ID</div>
+                    <div class="col-8 fw-semibold">@Model.Id</div>
+                </div>
+                <div class="row mb-3 pb-3 border-bottom">
+                    <div class="col-4 text-muted fw-bold text-uppercase">Image</div>
+                    <div class="col-8 fw-semibold">@(Model.Imag ?? "N/A")</div>
+                </div>
+                <div class="row mb-3 pb-3 border-bottom">
+                    <div class="col-4 text-muted fw-bold text-uppercase">Salary</div>
+                    <div class="col-8 fw-semibold"><span class="badge badge-salary">@Model.Salary.ToString("C")</span></div>
+                </div>
+                <div class="row mb-3 pb-3 border-bottom">
+                    <div class="col-4 text-muted fw-bold text-uppercase">Address</div>
+                    <div class="col-8 fw-semibold">@(Model.Address ?? "N/A")</div>
+                </div>
+                <div class="row mb-3 pb-3 border-bottom">
+                    <div class="col-4 text-muted fw-bold text-uppercase">Department</div>
+                    <div class="col-8 fw-semibold"><span class="badge badge-dept">@(Model.Department?.Name ?? "N/A")</span></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 text-muted fw-bold text-uppercase">Course</div>
+                    <div class="col-8 fw-semibold"><span class="badge badge-course">@(Model.Course?.Name ?? "N/A")</span></div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top-0 pt-3 pb-4 d-flex gap-2 justify-content-center">
+                <a asp-action="Upsert" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="fas fa-edit me-1"></i> Edit
+                </a>
+                <a asp-action="Index" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-1"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
